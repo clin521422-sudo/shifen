@@ -1,0 +1,111 @@
+{
+  "id": "discrete",
+  "name": "离散数学",
+  "shortName": "离散",
+  "description": "开源演示科目：以少量自拟题目展示命题逻辑、集合基础和关系与函数等学习功能，并非完整课程题库。",
+  "sourceNote": "开源演示题库，题目为作者自拟，仅用于展示功能；非真实考试题库，可按需替换为自有题库。",
+  "chapters": [
+    { "id": "logic", "name": "命题逻辑" },
+    { "id": "sets", "name": "集合基础" },
+    { "id": "relations", "name": "关系与函数" }
+  ],
+  "questions": [
+    {
+      "id": "discrete-001",
+      "chapter": "logic",
+      "type": "single",
+      "difficulty": 1,
+      "stem": "设命题 p 为真、命题 q 为假，下列复合命题中为真的一个是（ ）",
+      "options": [
+        { "key": "A", "text": "p ∧ q" },
+        { "key": "B", "text": "p ∨ q" },
+        { "key": "C", "text": "¬p" },
+        { "key": "D", "text": "p → q" }
+      ],
+      "answer": ["B"],
+      "explanation": "p 为真、q 为假时，p ∧ q 为假，p ∨ q 为真，¬p 为假，p → q 为假，所以选 B。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "discrete-002",
+      "chapter": "logic",
+      "type": "judge",
+      "difficulty": 1,
+      "stem": "蕴含式 p → q 与 ¬p ∨ q 逻辑等价。",
+      "answer": ["正确"],
+      "explanation": "由蕴含式的等价变形，p → q ⇔ ¬p ∨ q：当前件 p 为假或后件 q 为真时，蕴含式为真。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "discrete-003",
+      "chapter": "sets",
+      "type": "fill",
+      "difficulty": 2,
+      "stem": "设集合 A = {1, 2, 3}，则 A 的幂集 P(A) 中元素的个数为 ______。",
+      "blanks": [
+        { "answer": "8", "alternatives": ["2^3"] }
+      ],
+      "explanation": "含有 3 个元素的集合共有 2^3 = 8 个子集，因此它的幂集有 8 个元素。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "discrete-004",
+      "chapter": "sets",
+      "type": "single",
+      "difficulty": 1,
+      "stem": "设集合 A = {2, 4, 6, 8}，下列关系式中正确的是（ ）",
+      "options": [
+        { "key": "A", "text": "2 ∈ A" },
+        { "key": "B", "text": "{2} ∈ A" },
+        { "key": "C", "text": "2 ⊆ A" },
+        { "key": "D", "text": "∅ ∈ A" }
+      ],
+      "answer": ["A"],
+      "explanation": "2 是集合 A 的元素，所以 2 ∈ A；{2} 和 ∅ 是 A 的子集而不是元素，2 是元素而不是子集。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "discrete-005",
+      "chapter": "sets",
+      "type": "multiple",
+      "difficulty": 1,
+      "stem": "设集合 A = {1, 2, 3}，B = {3, 4}，下列结论正确的有（ ）",
+      "options": [
+        { "key": "A", "text": "A ∪ B = {1, 2, 3, 4}" },
+        { "key": "B", "text": "A ∩ B = {3}" },
+        { "key": "C", "text": "A − B = {1, 2}" },
+        { "key": "D", "text": "B ⊆ A" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "并集包含两个集合的全部元素，交集只有公共元素 3，A 中去掉 B 的元素后剩 {1, 2}；B 中的 4 不在 A 中，所以 B 不是 A 的子集。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "discrete-006",
+      "chapter": "relations",
+      "type": "short",
+      "difficulty": 1,
+      "stem": "简述等价关系需要满足的三个性质。",
+      "answer": "等价关系需要同时满足：① 自反性：对任意 a ∈ A，都有 (a, a) ∈ R；② 对称性：若 (a, b) ∈ R，则 (b, a) ∈ R；③ 传递性：若 (a, b) ∈ R 且 (b, c) ∈ R，则 (a, c) ∈ R。",
+      "keyPoints": ["自反", "对称", "传递"],
+      "explanation": "等价关系是集合上同时具有自反性、对称性和传递性的二元关系，缺少其中任何一条都不是等价关系。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "discrete-007",
+      "chapter": "relations",
+      "type": "single",
+      "difficulty": 2,
+      "stem": "设 f 是从集合 A 到集合 B 的映射。若对任意 x₁, x₂ ∈ A，当 x₁ ≠ x₂ 时都有 f(x₁) ≠ f(x₂)，则称 f 为（ ）",
+      "options": [
+        { "key": "A", "text": "单射" },
+        { "key": "B", "text": "满射" },
+        { "key": "C", "text": "双射" },
+        { "key": "D", "text": "恒等映射" }
+      ],
+      "answer": ["A"],
+      "explanation": "不同元素的像互不相同，这正是单射的定义；满射要求 f(A) = B，双射则要求同时是单射和满射。",
+      "source": "开源演示题 · 作者自拟"
+    }
+  ]
+}

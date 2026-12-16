@@ -1,0 +1,138 @@
+{
+  "id": "java",
+  "name": "Java 程序设计",
+  "shortName": "Java",
+  "description": "开源演示科目：以少量自拟题目展示 Java 基础语法、面向对象、集合与程序题三模式等学习功能，并非完整课程题库。",
+  "sourceNote": "开源演示题库，题目为作者自拟，仅用于展示功能；非真实考试题库，可按需替换为自有题库。",
+  "chapters": [
+    { "id": "basics", "name": "基础语法" },
+    { "id": "oop", "name": "面向对象" },
+    { "id": "collections", "name": "集合与常用类" }
+  ],
+  "questions": [
+    {
+      "id": "java-001",
+      "chapter": "basics",
+      "type": "single",
+      "difficulty": 1,
+      "stem": "在 Java 中，下列哪一个是基本数据类型？（ ）",
+      "options": [
+        { "key": "A", "text": "String" },
+        { "key": "B", "text": "int" },
+        { "key": "C", "text": "Integer" },
+        { "key": "D", "text": "Object" }
+      ],
+      "answer": ["B"],
+      "explanation": "int 是 Java 的八种基本数据类型之一；String、Integer 和 Object 都是引用类型。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "java-002",
+      "chapter": "basics",
+      "type": "multiple",
+      "difficulty": 2,
+      "stem": "下列关于 Java 数组的说法中，正确的有（ ）",
+      "options": [
+        { "key": "A", "text": "数组一旦创建，其长度不能再改变" },
+        { "key": "B", "text": "数组的下标从 0 开始" },
+        { "key": "C", "text": "数组元素可以通过下标访问" },
+        { "key": "D", "text": "可以通过 length() 方法获取数组长度" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "Java 数组的长度在创建时确定，之后不能改变；下标从 0 开始，元素通过下标访问。length 是数组的字段而不是方法，应写作 array.length。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "java-003",
+      "chapter": "basics",
+      "type": "judge",
+      "difficulty": 2,
+      "stem": "在 Java 中，使用 == 比较两个引用变量时，比较的是它们是否指向同一个对象。",
+      "answer": ["正确"],
+      "explanation": "对引用类型使用 == 比较的是引用是否相同；若要比较对象内容，通常使用 equals 方法（前提是该类正确重写了 equals）。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "java-004",
+      "chapter": "oop",
+      "type": "fill",
+      "difficulty": 1,
+      "stem": "在 Java 中，使用关键字______声明一个类，使用关键字______创建对象实例。",
+      "blanks": [
+        { "answer": "class" },
+        { "answer": "new" }
+      ],
+      "explanation": "class 用于声明类，new 用于在堆上创建对象实例并返回其引用。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "java-005",
+      "chapter": "oop",
+      "type": "short",
+      "difficulty": 2,
+      "stem": "简述 Java 中方法重载（overload）与方法重写（override）的主要区别。",
+      "answer": "方法重载发生在同一个类中，要求方法名相同而参数列表不同，与返回值类型和访问修饰符无关；方法重写发生在子类与父类之间，要求方法名和参数列表相同、返回值类型兼容，并且子类方法的访问权限不能比父类更严格。",
+      "keyPoints": ["重载", "重写", "参数列表", "子类", "父类"],
+      "explanation": "重载是编译期依据参数列表选择方法，重写是运行期依据对象的实际类型调用子类实现。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "java-006",
+      "chapter": "collections",
+      "type": "single",
+      "difficulty": 2,
+      "stem": "在 Java 集合框架中，下列哪个类允许存储重复元素并保持元素的插入顺序？（ ）",
+      "options": [
+        { "key": "A", "text": "HashSet" },
+        { "key": "B", "text": "ArrayList" },
+        { "key": "C", "text": "TreeSet" },
+        { "key": "D", "text": "HashMap" }
+      ],
+      "answer": ["B"],
+      "explanation": "ArrayList 是有序列表，允许重复元素并保留插入顺序；HashSet 不允许重复且不保证顺序，TreeSet 会对元素排序且不允许重复，HashMap 存储的是键值对。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "java-code-01",
+      "chapter": "basics",
+      "type": "code",
+      "difficulty": 1,
+      "stem": "编写程序，使用循环依次输出 1 到 5 这五个整数，每个数字占一行。",
+      "explanation": "使用 for 循环让变量 i 从 1 变化到 5，每次调用 System.out.println 输出当前数字并换行。",
+      "source": "开源演示题 · 作者自拟",
+      "program": {
+        "language": "java",
+        "topic": "循环与输出",
+        "fullCode": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            System.out.println(i);\n        }\n    }\n}",
+        "clozeCode": "public class Main {\n    public static void main(String[] args) {\n        for (int i = {{1}}; i <= 5; i++) {\n            System.out.{{2}}(i);\n        }\n    }\n}",
+        "blanks": [
+          { "id": 1, "answer": "1", "hint": "循环变量的初始值" },
+          { "id": 2, "answer": "println", "hint": "输出后换行的方法名" }
+        ],
+        "sampleInput": "",
+        "sampleOutput": "1\n2\n3\n4\n5"
+      }
+    },
+    {
+      "id": "java-code-02",
+      "chapter": "oop",
+      "type": "code",
+      "difficulty": 2,
+      "stem": "编写一个静态方法 square(int n)，返回 n 的平方，并在 main 方法中输出 square(6) 的结果。",
+      "explanation": "静态方法 square 通过 return n * n 返回平方值；main 中调用 square(6) 并用 System.out.println 输出，结果为 36。",
+      "source": "开源演示题 · 作者自拟",
+      "program": {
+        "language": "java",
+        "topic": "方法与返回值",
+        "fullCode": "public class Main {\n    static int square(int n) {\n        return n * n;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(square(6));\n    }\n}",
+        "clozeCode": "public class Main {\n    static int square(int n) {\n        return {{1}};\n    }\n\n    public static void main(String[] args) {\n        System.out.println(square({{2}}));\n    }\n}",
+        "blanks": [
+          { "id": 1, "answer": "n * n", "alternatives": ["n*n"], "hint": "返回 n 的平方" },
+          { "id": 2, "answer": "6", "hint": "要计算平方的实参" }
+        ],
+        "sampleInput": "",
+        "sampleOutput": "36"
+      }
+    }
+  ]
+}

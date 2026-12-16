@@ -1,0 +1,144 @@
+# ============================================================================
+# 拾分 · 考试背记（开源演示题库版）  .gitignore
+# ============================================================================
+# 本仓库只应包含：应用源码、演示题库、自拟题目、构建脚本、文档，以及
+# ChatGPT 生成的角色 / 物件 / 图标素材。
+# 不要提交：真实题库、真实原题图片、课程资料、真实截图、本地验证材料、
+# 签名密钥、API Key、日志、依赖和构建产物。
+#
+# 根 .gitignore 与 android/.gitignore、android/app/.gitignore 同时生效。
+# 首次提交前请运行：git status --short、git check-ignore -v <路径>、git ls-files。
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# 1. 依赖与包管理器缓存（npm ci 可重装）
+# ---------------------------------------------------------------------------
+node_modules/
+.npm/
+.pnpm-store/
+
+# ---------------------------------------------------------------------------
+# 2. Web 构建产物与缓存（npm run build / build:sp 可重新生成）
+# ---------------------------------------------------------------------------
+/dist/
+/dist-sp/
+.vite/
+*.tsbuildinfo
+.eslintcache
+
+# ---------------------------------------------------------------------------
+# 3. 发布二进制（不要进 Git；如需分发请使用 GitHub Releases）
+#    如想保留目录占位，可新建 release/.gitkeep。
+# ---------------------------------------------------------------------------
+/release/*
+!/release/.gitkeep
+!/release/README.md
+
+# 任何位置散落的安装包 / 安装包签名文件也不入库
+*.apk
+*.aab
+*.idsig
+
+# ---------------------------------------------------------------------------
+# 4. 运行时日志（server.mjs 运行时生成；可能含本机访问信息）
+# ---------------------------------------------------------------------------
+/logs/*
+!/logs/.gitkeep
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------------------
+# 5. 本地验证 / 中间产物 / 真实素材
+#    _work/ 可能包含内部报告、旧 APK、OCR 原图、真实题目照片/截图、题库备份等，
+#    一律不入库（需要公开的报告请先脱敏并移入 docs/）。
+# ---------------------------------------------------------------------------
+/_work/
+
+# 本演示仓库的题目全部为自拟演示题，不含真实原题图片。
+# 如未来要加入自绘或已获授权的图片题，请先确认版权来源，再移除下面这行并补充资源。
+/public/assets/questions/
+
+# ---------------------------------------------------------------------------
+# 6. Android：本地 SDK 配置、缓存、构建产物、cap sync 生成物
+#    android/app/src/main 与 android/app/src/sp 中的 Java / 资源 / 清单等源码保留。
+# ---------------------------------------------------------------------------
+/android/local.properties
+local.properties
+/android/.gradle/
+/android/.kotlin/
+/android/build/
+/android/app/build/
+# 由 `npx cap sync android` 生成（含 Web 构建产物与 Capacitor 配置）
+/android/app/src/main/assets/
+/android/app/src/main/res/xml/config.xml
+/android/capacitor-cordova-android-plugins/
+# 仅当以后接入 Firebase 时才需要
+google-services.json
+
+# ---------------------------------------------------------------------------
+# 7. 签名材料与密钥（绝不能提交！）
+#    android/keystore/ 下的签名文件与密码文件由使用者自备，不随仓库提供；
+#    仅放行 README.md（说明如何自备签名）与 .gitkeep。
+# ---------------------------------------------------------------------------
+/android/keystore/*
+!/android/keystore/.gitkeep
+!/android/keystore/README.md
+keystore.properties
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# 8. 环境变量与本地覆盖
+#    .env 和 .env.sp 只含公开页面元信息（标题、主题色、favicon 等），
+#    且参与构建，因此有意保留；不要在里写入任何 API Key。
+# ---------------------------------------------------------------------------
+.env.local
+.env.*.local
+
+# ---------------------------------------------------------------------------
+# 9. 测试 / 临时文件 / 编辑器与系统垃圾
+# ---------------------------------------------------------------------------
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/.playwright/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# 10. IDE 配置
+# ---------------------------------------------------------------------------
+/.idea/
+/.vscode/
+/.vs/
+*.iml
+
+# ============================================================================
+# 明确保留（请勿误加忽略规则）：
+#   src/  public/  public/data/  public/sp/  public/icons/  docs/  scripts/
+#   desktop/  desktop/build/（图标源文件，不是构建产物）
+#   android/app/src/main/  android/app/src/sp/  android/gradle/wrapper/
+#   android/gradlew  android/gradlew.bat  android/*.gradle  android/variables.gradle
+#   assets/logo.png  server.mjs  package.json  package-lock.json
+#   .env  .env.sp  index.html  vite.config.ts  tsconfig.json  capacitor.config.ts
+#   LICENSE  CONTENT-LICENSE.md  README.md  .gitattributes  .gitignore
+#   启动拾分.bat
+# ============================================================================

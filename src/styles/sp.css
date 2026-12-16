@@ -1,0 +1,781 @@
+/* =========================================================
+   拾分 SP · 蓝白奶油系特别版主题
+   ------------------------------------------------------------------
+   只在 html[data-edition="sp"] 下生效；标准版完全不加载这些覆盖。
+   插画素材位于 public/sp/（角色/物件裁切自用户提供的两张图）。
+   ========================================================= */
+
+html[data-edition="sp"] {
+  --bg: #f3f1ec;
+  --bg-elevated: #fbf8f2;
+  --surface: #fffdf9;
+  --surface-2: #f7f2e9;
+  --surface-3: #efe8dc;
+  --surface-4: #e5dbcd;
+  --ink: #24314a;
+  --ink-2: #46536b;
+  --ink-3: #657089;
+  --ink-4: #7c8497;
+  --line: rgba(35, 49, 74, 0.11);
+  --line-strong: rgba(35, 49, 74, 0.2);
+  --brand: #3f5e92;
+  --brand-strong: #2f4975;
+  --brand-soft: #e8eef9;
+  --brand-contrast: #fffdf9;
+  --accent: #e7c58b;
+  --accent-strong: #d4ae6e;
+  --accent-ink: #253350;
+  --focus: #7e9dcb;
+  --danger: #b8565b;
+  --danger-soft: #f9e8e9;
+  --warn: #9a6a2e;
+  --warn-soft: #f8efdf;
+  --ok: #4f7c86;
+  --ok-soft: #e6f1f2;
+  --info: #4d6f9d;
+  --info-soft: #e7eef9;
+  --violet: #7a6faf;
+  --violet-soft: #efecf9;
+  --coral: #b8616a;
+  --coral-soft: #faeaec;
+  --shadow-xs: 0 1px 2px rgba(30, 46, 78, 0.05);
+  --shadow-sm: 0 2px 8px rgba(30, 46, 78, 0.05), 0 12px 28px rgba(30, 46, 78, 0.06);
+  --shadow-md: 0 14px 38px rgba(30, 46, 78, 0.1);
+  --shadow-lg: 0 30px 76px rgba(15, 26, 48, 0.2);
+  --sidebar: #1e2b45;
+  --sidebar-2: #2a3c5e;
+  --sidebar-text: #f7f2e8;
+  --sidebar-muted: rgba(247, 242, 232, 0.64);
+  --hero-bg: #243a5e;
+  --hero-bg-2: #4c6d9b;
+  --hero-ink: #fcf8ef;
+  --hero-muted: rgba(252, 248, 239, 0.7);
+  --code-bg: #121a2c;
+  --code-ink: #e9effa;
+  --code-muted: #8c9ab2;
+  --topbar-bg: rgba(246, 244, 239, 0.86);
+  --modal-bg: #fbf8f2;
+}
+
+html[data-edition="sp"][data-theme="dark"] {
+  --bg: #0f1728;
+  --bg-elevated: #131d31;
+  --surface: #18243a;
+  --surface-2: #1d2b44;
+  --surface-3: #243552;
+  --surface-4: #2d4162;
+  --ink: #f2f4f8;
+  --ink-2: #c0cadb;
+  --ink-3: #9daac1;
+  --ink-4: #8e9bb2;
+  --line: rgba(232, 238, 250, 0.1);
+  --line-strong: rgba(232, 238, 250, 0.18);
+  --brand: #c9d8f2;
+  --brand-strong: #e0e9f8;
+  --brand-soft: #263652;
+  --brand-contrast: #172238;
+  --accent: #e8c68b;
+  --accent-strong: #f0d5a3;
+  --accent-ink: #1e2b45;
+  --focus: #c9d8f2;
+  --danger: #f08a90;
+  --danger-soft: #3b2428;
+  --warn: #e5be7a;
+  --warn-soft: #3a2e1e;
+  --ok: #8cccd0;
+  --ok-soft: #1d3438;
+  --info: #9ec1ec;
+  --info-soft: #1e2e47;
+  --violet: #beb3f0;
+  --violet-soft: #2c2947;
+  --coral: #f09b9e;
+  --coral-soft: #3b252a;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.18), 0 14px 32px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 16px 44px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.5);
+  --sidebar: #0c1322;
+  --sidebar-2: #17243d;
+  --sidebar-text: #f2f4f8;
+  --sidebar-muted: rgba(240, 244, 252, 0.6);
+  --hero-bg: #16233b;
+  --hero-bg-2: #2b456b;
+  --hero-ink: #f8f5ed;
+  --hero-muted: rgba(248, 245, 237, 0.66);
+  --code-bg: #0d1524;
+  --code-ink: #edf2fb;
+  --code-muted: #93a2bb;
+  --topbar-bg: rgba(15, 23, 40, 0.86);
+  --modal-bg: #18243a;
+  color-scheme: light;
+}
+
+html[data-edition="sp"][data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ---------- 页面底纹：奶油底 + 蓝雾 + 低对比物件 ---------- */
+html[data-edition="sp"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 620px at 92% -10%, rgba(142, 170, 218, 0.24), transparent 68%),
+    radial-gradient(900px 560px at 0% 108%, rgba(231, 197, 139, 0.2), transparent 70%);
+}
+html[data-edition="sp"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background:
+    url('/sp/art/bg-star.png') right 4% top 96px / 240px no-repeat,
+    url('/sp/art/bg-fish.png') left 46% bottom 28px / 260px no-repeat,
+    url('/sp/art/bg-moon.png') right 2% bottom 12% / 180px no-repeat;
+}
+html[data-edition="sp"][data-theme="dark"] body::before {
+  opacity: 0.34;
+}
+html[data-edition="sp"] .app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 侧栏 ---------- */
+html[data-edition="sp"] .sidebar {
+  background:
+    radial-gradient(430px 340px at 15% 104%, rgba(231, 197, 139, 0.2), transparent 70%),
+    radial-gradient(380px 300px at 100% 0%, rgba(142, 170, 218, 0.32), transparent 66%),
+    linear-gradient(180deg, var(--sidebar) 0%, var(--sidebar-2) 100%);
+}
+html[data-edition="sp"] .brand-seal.sp-brand-seal {
+  overflow: hidden;
+  padding: 0;
+  border-radius: 50%;
+  background: #fbf6ec;
+  border: 2px solid rgba(255, 253, 248, 0.78);
+  box-shadow: 0 8px 20px rgba(5, 12, 26, 0.3);
+}
+html[data-edition="sp"] .brand-seal.sp-brand-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+}
+html[data-edition="sp"] .sp-brand-badge {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 197, 139, 0.6);
+  background: rgba(231, 197, 139, 0.16);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  vertical-align: middle;
+}
+html[data-edition="sp"] .nav-label {
+  color: rgba(247, 242, 232, 0.38);
+}
+html[data-edition="sp"] .nav-item:hover {
+  background: rgba(252, 248, 239, 0.07);
+  color: #fffdf7;
+}
+html[data-edition="sp"] .nav-item.active {
+  background: linear-gradient(90deg, rgba(231, 197, 139, 0.17), rgba(231, 197, 139, 0.06));
+  color: #fffdf7;
+  box-shadow: inset 0 0 0 1px rgba(231, 197, 139, 0.16);
+}
+html[data-edition="sp"] .nav-item.active svg {
+  color: var(--accent);
+}
+html[data-edition="sp"] .nav-item.active::before {
+  background: var(--accent);
+}
+html[data-edition="sp"] .nav-badge {
+  background: #d98f96;
+  color: #fffaf5;
+}
+html[data-edition="sp"] .side-progress-card {
+  background: linear-gradient(160deg, rgba(252, 248, 239, 0.11), rgba(252, 248, 239, 0.04));
+  border-color: rgba(252, 248, 239, 0.12);
+}
+html[data-edition="sp"] .side-progress-title strong,
+html[data-edition="sp"] .side-ai:hover {
+  color: #fffdf7;
+}
+html[data-edition="sp"] .side-ai-dot.on {
+  background: var(--accent);
+}
+html[data-edition="sp"] .side-progress-bar span {
+  background: linear-gradient(90deg, #c7d7f0, var(--accent));
+}
+
+/* ---------- 顶栏小 SP 徽标 ---------- */
+html[data-edition="sp"] .topbar-title::after {
+  content: 'SP';
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-left: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+  color: var(--brand);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  vertical-align: middle;
+}
+html[data-edition="sp"] .sp-topbar-buddy {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: linear-gradient(160deg, #fffdf8 0%, #f1e7d6 100%);
+  border: 1px solid rgba(255, 253, 248, 0.8);
+  box-shadow: 0 6px 16px rgba(30, 46, 78, 0.14);
+  transform: rotate(-3deg);
+}
+
+/* ---------- 首页 Hero：三栏（文案 / 角色 / 今日学习） ---------- */
+html[data-edition="sp"] .home-hero {
+  background:
+    radial-gradient(620px 420px at 92% 4%, rgba(231, 197, 139, 0.2), transparent 66%),
+    radial-gradient(560px 380px at 0% 110%, rgba(116, 149, 201, 0.34), transparent 70%),
+    linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+  box-shadow: 0 26px 60px rgba(15, 28, 52, 0.26);
+}
+html[data-edition="sp"] .home-hero::after {
+  border-color: rgba(252, 248, 239, 0.12);
+}
+html[data-edition="sp"] .hero-btn-primary {
+  background: var(--accent);
+  color: #26324a;
+  box-shadow: 0 12px 28px rgba(231, 197, 139, 0.24);
+}
+html[data-edition="sp"] .hero-btn-primary:hover {
+  background: #f2d9ab;
+  box-shadow: 0 16px 34px rgba(231, 197, 139, 0.3);
+}
+html[data-edition="sp"] .hero-btn-ghost {
+  background: rgba(252, 248, 239, 0.07);
+  border-color: rgba(252, 248, 239, 0.24);
+}
+html[data-edition="sp"] .hero-btn-ghost:hover {
+  background: rgba(252, 248, 239, 0.13);
+  border-color: rgba(252, 248, 239, 0.38);
+}
+html[data-edition="sp"] .hero-today-card {
+  background: rgba(252, 248, 239, 0.1);
+  border-color: rgba(252, 248, 239, 0.2);
+}
+html[data-edition="sp"] .hero-today-flame {
+  background: rgba(231, 197, 139, 0.18);
+  color: #f4d9ad;
+}
+html[data-edition="sp"] .hero-today-flame svg,
+html[data-edition="sp"] .hero-today-link svg {
+  color: var(--accent);
+}
+html[data-edition="sp"] .hero-today-link {
+  border-top-color: rgba(252, 248, 239, 0.14);
+}
+html[data-edition="sp"] .micro-dot.coral {
+  background: #e9a7ad;
+}
+html[data-edition="sp"] .sp-edition-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 197, 139, 0.55);
+  background: rgba(231, 197, 139, 0.14);
+  color: #f4d9ad;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+html[data-edition="sp"] .sp-hero-art {
+  display: none;
+  position: relative;
+  align-self: stretch;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+@media (min-width: 1320px) {
+  html[data-edition="sp"] .home-hero {
+    grid-template-columns: minmax(0, 1.05fr) 220px minmax(280px, 0.82fr);
+    gap: 22px;
+  }
+  html[data-edition="sp"] .hero-copy {
+    order: 1;
+  }
+  html[data-edition="sp"] .sp-hero-art {
+    display: flex;
+    order: 2;
+  }
+  html[data-edition="sp"] .hero-visual {
+    order: 3;
+  }
+  html[data-edition="sp"] .hero-today-card {
+    width: min(100%, 328px);
+  }
+  html[data-edition="sp"] .hero-watermark {
+    font-size: 210px;
+    top: -36px;
+    right: -14px;
+  }
+}
+html[data-edition="sp"] .sp-hero-disc {
+  position: relative;
+  width: 226px;
+  height: 294px;
+  border-radius: 48% 48% 44% 44% / 46% 46% 54% 54%;
+  margin-bottom: -4px;
+  background: linear-gradient(160deg, #fffdf8 0%, #f1e7d6 100%);
+  border: 1px solid rgba(255, 253, 248, 0.6);
+  box-shadow: 0 18px 36px rgba(7, 16, 32, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+html[data-edition="sp"] .sp-hero-mascot {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 224px;
+  max-width: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 12px 16px rgba(7, 16, 32, 0.24));
+}
+html[data-edition="sp"] .sp-hero-obj {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  filter: drop-shadow(0 8px 12px rgba(7, 16, 32, 0.18));
+}
+html[data-edition="sp"] .sp-obj-fish {
+  width: 106px;
+  right: -12px;
+  top: 0;
+  transform: rotate(-8deg);
+}
+html[data-edition="sp"] .sp-obj-star {
+  width: 58px;
+  left: -10px;
+  top: 26px;
+  transform: rotate(10deg);
+}
+html[data-edition="sp"] .sp-obj-moon {
+  width: 66px;
+  left: 0;
+  top: -20px;
+  transform: rotate(-10deg);
+}
+html[data-edition="sp"] .sp-obj-butterfly {
+  width: 82px;
+  right: -26px;
+  top: 148px;
+  transform: rotate(10deg);
+}
+html[data-edition="sp"] .sp-obj-hydrangea {
+  width: 84px;
+  right: -6px;
+  bottom: -4px;
+  opacity: 0.92;
+}
+html[data-edition="sp"] .sp-hero-buddy {
+  width: 86px;
+  left: -20px;
+  bottom: -6px;
+  transform: rotate(-5deg);
+  z-index: 2;
+}
+html[data-edition="sp"] .hero-watermark {
+  color: rgba(252, 248, 239, 0.045);
+}
+
+/* ---------- 其它深色头图 ---------- */
+html[data-edition="sp"] .banks-hero,
+html[data-edition="sp"] .pk-hero {
+  background:
+    radial-gradient(circle at 88% 8%, rgba(231, 197, 139, 0.2), transparent 38%),
+    linear-gradient(135deg, var(--hero-bg), var(--hero-bg-2));
+  box-shadow: 0 20px 46px rgba(15, 28, 52, 0.2);
+}
+html[data-edition="sp"] .result-hero {
+  background:
+    radial-gradient(520px 360px at 90% 0%, rgba(231, 197, 139, 0.18), transparent 68%),
+    radial-gradient(500px 320px at 0% 110%, rgba(108, 142, 194, 0.3), transparent 70%),
+    linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+  box-shadow: 0 24px 56px rgba(15, 28, 52, 0.24);
+}
+
+/* ---------- 首页分区：探头角色 + 卡片里的角色头像 ---------- */
+html[data-edition="sp"] .sp-section-peek {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  padding: 3px 2px 0;
+  margin: 0 8px -6px auto;
+  border-radius: 50%;
+  object-fit: contain;
+  background: linear-gradient(160deg, #fffdf8 0%, #f1e7d6 100%);
+  border: 1px solid rgba(255, 253, 248, 0.8);
+  box-shadow: 0 8px 18px rgba(30, 46, 78, 0.12);
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+html[data-edition="sp"] .sp-card-head-icon {
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fffdf8 0%, #f1e7d6 100%);
+  border: 1px solid rgba(255, 253, 248, 0.8);
+  box-shadow: 0 8px 18px rgba(30, 46, 78, 0.1);
+}
+html[data-edition="sp"] .sp-card-head-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.1);
+}
+
+/* ---------- 空状态：角色代替通用图标 ---------- */
+html[data-edition="sp"] .sp-empty-state {
+  position: relative;
+  padding-top: 30px;
+}
+html[data-edition="sp"] .sp-empty-state .empty-icon {
+  display: none;
+}
+html[data-edition="sp"] .sp-empty-art {
+  position: relative;
+  width: 216px;
+  height: 176px;
+  margin-bottom: 2px;
+}
+html[data-edition="sp"] .sp-empty-art::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 168px;
+  border-radius: 46% 46% 44% 44% / 44% 44% 56% 56%;
+  background: linear-gradient(160deg, #fffdf8 0%, #f0e5d2 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 10px 22px rgba(30, 46, 78, 0.12);
+}
+html[data-edition="sp"] .sp-empty-mascot {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 188px;
+  max-width: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 10px 14px rgba(30, 46, 78, 0.14));
+  z-index: 1;
+}
+html[data-edition="sp"] .sp-empty-star {
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 42px;
+  transform: rotate(10deg);
+  z-index: 2;
+}
+html[data-edition="sp"] .sp-empty-fish {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  width: 72px;
+  transform: rotate(-8deg);
+  z-index: 2;
+}
+html[data-edition="sp"] .sp-empty-buddy {
+  position: absolute;
+  right: -6px;
+  top: -2px;
+  width: 64px;
+  height: 64px;
+  padding: 3px 2px 0;
+  border-radius: 50%;
+  object-fit: contain;
+  background: linear-gradient(160deg, #fffdf8 0%, #f0e5d2 100%);
+  border: 1px solid rgba(255, 253, 248, 0.75);
+  box-shadow: 0 8px 16px rgba(30, 46, 78, 0.14);
+  transform: rotate(4deg);
+  z-index: 3;
+}
+html[data-edition="sp"] .sp-empty-state .empty-title {
+  position: relative;
+}
+html[data-edition="sp"] .sp-empty-state .empty-desc {
+  color: var(--ink-3);
+}
+
+/* ---------- 背记/测试总结：给完成时刻一点庆祝 ---------- */
+html[data-edition="sp"] .summary-card::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background:
+    url('/sp/art/hearts.png') center 55% / 82% no-repeat,
+    linear-gradient(160deg, #fffdf8 0%, #f0e5d2 100%);
+  border: 1px solid rgba(255, 253, 248, 0.7);
+  box-shadow: 0 12px 26px rgba(20, 34, 62, 0.14);
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-edition="sp"] .summary-card::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  background:
+    url('/sp/art/success.png') center 54% / 84% no-repeat,
+    linear-gradient(160deg, #fffdf8 0%, #f0e5d2 100%);
+  border: 1px solid rgba(255, 253, 248, 0.7);
+  box-shadow: 0 12px 26px rgba(20, 34, 62, 0.16);
+  pointer-events: none;
+  opacity: 0.98;
+}
+html[data-edition="sp"] .summary-card {
+  border-color: color-mix(in srgb, var(--brand) 16%, var(--line));
+}
+html[data-edition="sp"] .summary-icon {
+  background: var(--brand);
+  color: #fffdf8;
+}
+html[data-edition="sp"] .summary-burst {
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent) 42%, transparent), transparent 72%),
+    radial-gradient(closest-side at 75% 70%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 70%);
+}
+
+/* ---------- 启动过渡页 ---------- */
+html[data-edition="sp"] .splash-screen {
+  background:
+    radial-gradient(760px 480px at 50% 16%, rgba(168, 191, 228, 0.45), transparent 68%),
+    radial-gradient(620px 440px at 78% 84%, rgba(231, 197, 139, 0.22), transparent 70%),
+    var(--bg);
+}
+html[data-edition="sp"] .sp-splash-seal {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+  background: #fbf6ec;
+  border: 3px solid #fffdf8;
+  box-shadow: 0 18px 42px rgba(30, 46, 78, 0.22);
+}
+html[data-edition="sp"] .sp-splash-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+}
+html[data-edition="sp"] .sp-splash-screen .splash-name {
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+html[data-edition="sp"] .sp-splash-edition {
+  margin-top: 10px;
+  color: var(--brand);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+html[data-edition="sp"] .splash-loader span {
+  background: var(--brand);
+}
+
+/* ---------- 程序题/代码区的原亮绿点缀改为金/蓝 ---------- */
+html[data-edition="sp"] .hljs-string,
+html[data-edition="sp"] .hljs-regexp,
+html[data-edition="sp"] .hljs-addition,
+html[data-edition="sp"] .hljs-number,
+html[data-edition="sp"] .hljs-symbol {
+  color: #e8c68b;
+}
+html[data-edition="sp"] .cloze-blank {
+  border-color: rgba(231, 197, 139, 0.68);
+  background: rgba(231, 197, 139, 0.14);
+  color: #f4d9ad;
+}
+html[data-edition="sp"] .cloze-blank:hover {
+  background: rgba(231, 197, 139, 0.24);
+}
+html[data-edition="sp"] .cloze-blank.open,
+html[data-edition="sp"] .cloze-blank.filled {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #253350;
+}
+html[data-edition="sp"] .toast > svg {
+  color: var(--accent);
+}
+
+/* ---------- 移动端收敛 ---------- */
+@media (max-width: 900px) {
+  html[data-edition="sp"] .sp-topbar-buddy,
+  html[data-edition="sp"] .sp-section-peek {
+    display: none;
+  }
+}
+/* 1121–1319px 仍是两栏 Hero，没有空间放立绘；顶栏搭子和卡片角色仍在。 */
+@media (min-width: 1121px) and (max-width: 1319px) {
+  html[data-edition="sp"] .sp-hero-art {
+    display: none;
+  }
+}
+/* 手机/平板：Hero 改为单栏，立绘作为第一行出现，不再隐藏。 */
+@media (max-width: 1120px) {
+  html[data-edition="sp"] .sp-hero-art {
+    display: flex;
+    order: 0;
+    align-self: auto;
+    width: 100%;
+    max-width: 400px;
+    height: 206px;
+    min-height: 0;
+    margin: 0 auto -2px;
+  }
+  html[data-edition="sp"] .sp-hero-disc {
+    width: 150px;
+    height: 194px;
+    margin-bottom: 0;
+  }
+  html[data-edition="sp"] .sp-hero-mascot {
+    width: 152px;
+    bottom: 0;
+    filter: drop-shadow(0 10px 14px rgba(7, 16, 32, 0.22));
+  }
+  html[data-edition="sp"] .sp-obj-fish {
+    width: 80px;
+    right: 8%;
+    top: 2px;
+  }
+  html[data-edition="sp"] .sp-obj-star {
+    width: 44px;
+    left: 8%;
+    top: 34px;
+  }
+  html[data-edition="sp"] .sp-obj-moon {
+    width: 54px;
+    left: 4%;
+    top: 0;
+  }
+  html[data-edition="sp"] .sp-obj-butterfly {
+    width: 60px;
+    right: 2%;
+    top: 100px;
+  }
+  html[data-edition="sp"] .sp-obj-hydrangea {
+    width: 64px;
+    right: 4%;
+    bottom: 0;
+  }
+  html[data-edition="sp"] .sp-hero-buddy {
+    width: 66px;
+    left: 2%;
+    bottom: 0;
+  }
+}
+@media (max-width: 760px) {
+  html[data-edition="sp"] .sp-hero-art {
+    max-width: 340px;
+    height: 188px;
+    margin-bottom: -4px;
+  }
+  html[data-edition="sp"] .sp-hero-disc {
+    width: 132px;
+    height: 172px;
+  }
+  html[data-edition="sp"] .sp-hero-mascot {
+    width: 138px;
+  }
+  html[data-edition="sp"] .sp-obj-fish {
+    width: 68px;
+  }
+  html[data-edition="sp"] .sp-obj-star {
+    width: 38px;
+  }
+  html[data-edition="sp"] .sp-obj-moon {
+    width: 46px;
+  }
+  html[data-edition="sp"] .sp-obj-butterfly {
+    width: 52px;
+    top: 88px;
+  }
+  html[data-edition="sp"] .sp-obj-hydrangea {
+    width: 54px;
+  }
+  html[data-edition="sp"] .sp-hero-buddy {
+    width: 58px;
+  }
+  html[data-edition="sp"] .sp-empty-art {
+    width: 190px;
+    height: 158px;
+  }
+  html[data-edition="sp"] .sp-empty-art::before {
+    width: 100%;
+    height: 150px;
+  }
+  html[data-edition="sp"] .sp-empty-mascot {
+    width: 168px;
+  }
+  html[data-edition="sp"] .sp-empty-buddy {
+    width: 54px;
+    height: 54px;
+    right: -2px;
+  }
+  html[data-edition="sp"] .sp-card-head-icon {
+    width: 46px;
+    height: 46px;
+  }
+  html[data-edition="sp"] .summary-card::before {
+    width: 70px;
+    height: 70px;
+    top: 10px;
+    left: 8px;
+  }
+  html[data-edition="sp"] .summary-card::after {
+    width: 86px;
+    height: 86px;
+    right: 8px;
+    opacity: 0.94;
+  }
+  html[data-edition="sp"] .topbar-title::after {
+    display: none;
+  }
+  html[data-edition="sp"] body::before {
+    background-size: 150px, 170px, 120px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-edition="sp"] .sp-hero-obj,
+  html[data-edition="sp"] .sp-hero-mascot {
+    filter: none;
+  }
+}

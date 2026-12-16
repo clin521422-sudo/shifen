@@ -1,0 +1,106 @@
+{
+  "id": "software",
+  "name": "软件工程",
+  "shortName": "软工",
+  "description": "开源演示科目：以少量自拟题目展示软件过程、需求工程与软件设计等学习功能，并非完整课程题库。",
+  "sourceNote": "开源演示题库，题目为作者自拟，仅用于展示功能；非真实考试题库，可按需替换为自有题库。",
+  "chapters": [
+    { "id": "process", "name": "软件过程" },
+    { "id": "requirements", "name": "需求工程" },
+    { "id": "design", "name": "软件设计" }
+  ],
+  "questions": [
+    {
+      "id": "software-001",
+      "chapter": "process",
+      "type": "single",
+      "difficulty": 1,
+      "stem": "在常见的软件开发生命周期中，下列哪一项通常最先开展？（ ）",
+      "options": [
+        { "key": "A", "text": "需求分析" },
+        { "key": "B", "text": "详细设计" },
+        { "key": "C", "text": "编码实现" },
+        { "key": "D", "text": "系统测试" }
+      ],
+      "answer": ["A"],
+      "explanation": "开发软件通常先明确要解决的问题和用户需求（需求分析），再进入设计、编码与测试等阶段。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "software-002",
+      "chapter": "process",
+      "type": "judge",
+      "difficulty": 1,
+      "stem": "敏捷开发强调通过短迭代持续交付可工作的软件，并根据反馈调整后续计划。",
+      "answer": ["正确"],
+      "explanation": "敏捷开发以短迭代、持续交付和响应变化为特点，通过频繁获取反馈来调整计划与实现。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "software-003",
+      "chapter": "requirements",
+      "type": "fill",
+      "difficulty": 2,
+      "stem": "在需求工程中，描述系统必须提供哪些行为或服务的是______需求；描述性能、可靠性等质量属性的是______需求。",
+      "blanks": [
+        { "answer": "功能", "alternatives": ["功能性"] },
+        { "answer": "非功能", "alternatives": ["非功能性"] }
+      ],
+      "explanation": "功能需求说明系统“做什么”，非功能需求说明系统“在什么约束下做得多好”，例如性能、可靠性和安全性等。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "software-004",
+      "chapter": "requirements",
+      "type": "multiple",
+      "difficulty": 2,
+      "stem": "下列哪些属于良好需求规格说明应具备的特征？（ ）",
+      "options": [
+        { "key": "A", "text": "无歧义" },
+        { "key": "B", "text": "可验证" },
+        { "key": "C", "text": "完整" },
+        { "key": "D", "text": "尽量含糊，方便以后修改" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "良好的需求规格说明应清晰、无歧义、完整、一致并且可以验证；“尽量含糊”会让开发和验收都失去依据。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "software-005",
+      "chapter": "design",
+      "type": "short",
+      "difficulty": 2,
+      "stem": "简述模块化设计中“高内聚、低耦合”的含义。",
+      "answer": "高内聚是指一个模块内部各成分之间联系紧密、职责集中；低耦合是指模块之间的依赖少、接口简单。高内聚、低耦合的设计更容易理解、修改、测试和复用。",
+      "keyPoints": ["高内聚", "低耦合", "职责集中", "依赖少"],
+      "explanation": "内聚关注模块内部各成分的关联程度，耦合关注模块之间的依赖程度；两者共同衡量模块划分的质量。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "software-006",
+      "chapter": "design",
+      "type": "single",
+      "difficulty": 1,
+      "stem": "在常见的面向对象设计原则中，SOLID 里的“S”通常代表下列哪一项？（ ）",
+      "options": [
+        { "key": "A", "text": "单一职责原则" },
+        { "key": "B", "text": "开闭原则" },
+        { "key": "C", "text": "里氏替换原则" },
+        { "key": "D", "text": "依赖倒置原则" }
+      ],
+      "answer": ["A"],
+      "explanation": "SOLID 中 S 指 Single Responsibility Principle（单一职责原则）；O、L、I、D 分别对应开闭、里氏替换、接口隔离和依赖倒置原则。",
+      "source": "开源演示题 · 作者自拟"
+    },
+    {
+      "id": "software-007",
+      "chapter": "requirements",
+      "type": "judge",
+      "difficulty": 1,
+      "stem": "需求变更在软件开发中应完全避免，任何变更都意味着项目失败。",
+      "answer": ["错误"],
+      "explanation": "需求变更是软件项目中的常见现象，应通过变更控制、优先级管理和迭代等方式合理应对，而不是要求完全避免。",
+      "source": "开源演示题 · 作者自拟"
+    }
+  ]
+}

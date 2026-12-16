@@ -1,0 +1,50 @@
+{
+  "name": "shifen-exam-app",
+  "private": true,
+  "version": "2.4.0",
+  "type": "module",
+  "description": "拾分 · 考试背记与模拟训练（开源演示题库版）",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/strip-sp-dist.mjs",
+    "build:sp": "tsc --noEmit && vite build --mode sp --outDir dist-sp",
+    "serve:sp": "node server.mjs --sp --open",
+    "serve:lan": "node server.mjs --lan",
+    "serve:sp:lan": "node server.mjs --sp --lan",
+    "start:lan": "node server.mjs --lan --open",
+    "start:sp:lan": "node server.mjs --sp --lan --open",
+    "preview": "vite preview",
+    "serve": "node server.mjs",
+    "start": "node server.mjs --open",
+    "validate": "node scripts/validate-data.mjs",
+    "test": "vitest run",
+    "mock-ai": "node scripts/mock-ai.mjs",
+    "build:desktop": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/build-desktop.ps1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "highlight.js": "^11.12.0",
+    "lucide-react": "^1.91.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}

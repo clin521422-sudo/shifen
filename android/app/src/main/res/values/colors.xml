@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#1F5B45</color>
+    <color name="colorPrimaryDark">#13261F</color>
+    <color name="colorAccent">#C9EF6A</color>
+    <color name="shifen_splash_bg">#13261F</color>
+    <color name="shifen_window_bg">#13261F</color>
+    <color name="shifen_bg">#F3EEE3</color>
+</resources>

@@ -1,0 +1,292 @@
+/* =========================================================
+   代码块、挖空代码、代码编辑器
+   ========================================================= */
+.code-shell {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--code-bg);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  box-shadow: 0 14px 34px rgba(8, 18, 14, 0.18);
+  color: var(--code-ink);
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 12px 0 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.code-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #9db0a4;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.code-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.code-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3c5146;
+}
+.code-dots i:first-child {
+  background: #d07a62;
+}
+.code-dots i:nth-child(2) {
+  background: #d7b45a;
+}
+.code-dots i:nth-child(3) {
+  background: #6fb68b;
+}
+.code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  background: transparent;
+  color: #93a89b;
+  font-size: 10.5px;
+  font-family: var(--font-sans);
+  transition:
+    background 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+.code-copy:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #e9efe8;
+}
+.code-pre {
+  margin: 0;
+  padding: 16px 18px 18px;
+  overflow: auto;
+  max-height: 540px;
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.78;
+  tab-size: 4;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}
+.code-pre code {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  white-space: pre;
+}
+
+/* highlight.js tokens (always on dark code surface) */
+.hljs {
+  color: #e6eee7;
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #6f8779;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-doctag {
+  color: #f09178;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: #c9ef6a;
+}
+.hljs-number,
+.hljs-symbol {
+  color: #e8c170;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: #8fd3ee;
+}
+.hljs-type,
+.hljs-built_in,
+.hljs-class .hljs-title {
+  color: #d6b8ff;
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params {
+  color: #e6eee7;
+}
+.hljs-meta,
+.hljs-meta .hljs-keyword {
+  color: #9fb3a8;
+}
+.hljs-tag {
+  color: #9fb3a8;
+}
+.hljs-operator,
+.hljs-punctuation {
+  color: #b9c8bd;
+}
+.hljs-deletion {
+  color: #f09178;
+}
+
+/* ---------- 挖空代码 ---------- */
+.cloze-shell {
+  border-radius: 16px;
+}
+.cloze-tip {
+  color: #7d9285;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.cloze-pre {
+  padding: 14px 0 16px;
+  overflow: auto;
+  max-height: 540px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.95;
+  color: var(--code-ink);
+  -webkit-overflow-scrolling: touch;
+}
+.cloze-line {
+  display: flex;
+  align-items: flex-start;
+  min-height: 25px;
+  padding-right: 16px;
+}
+.cloze-lineno {
+  flex-shrink: 0;
+  width: 40px;
+  padding-right: 14px;
+  text-align: right;
+  color: #4e6358;
+  font-size: 11px;
+  line-height: 1.95;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cloze-content {
+  flex: 1;
+  min-width: 0;
+  white-space: pre;
+}
+.cloze-text {
+  white-space: pre;
+  color: #dde8e1;
+}
+.cloze-blank-text {
+  white-space: pre;
+}
+.cloze-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  height: 25px;
+  margin: 0 2px;
+  padding: 0 8px;
+  border: 1px dashed rgba(201, 239, 106, 0.6);
+  border-radius: 6px;
+  background: rgba(201, 239, 106, 0.12);
+  color: #c9ef6a;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+  transition:
+    background 0.18s var(--ease),
+    color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+.cloze-blank:hover {
+  background: rgba(201, 239, 106, 0.22);
+  border-color: #c9ef6a;
+  transform: translateY(-1px);
+}
+.cloze-blank.open {
+  min-width: 0;
+  height: auto;
+  min-height: 25px;
+  padding: 0 8px;
+  border-style: solid;
+  border-color: #c9ef6a;
+  background: #c9ef6a;
+  color: #102019;
+  white-space: pre;
+}
+.cloze-blank.open:hover {
+  background: #d9f58a;
+  border-color: #d9f58a;
+}
+
+/* ---------- 代码编辑器（纯填空 / 考试） ---------- */
+.code-editor {
+  display: block;
+  width: 100%;
+  padding: 16px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 15px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  caret-color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.78;
+  tab-size: 4;
+  resize: vertical;
+  outline: none;
+  transition:
+    border-color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
+  box-shadow: 0 14px 34px rgba(8, 18, 14, 0.16);
+}
+.code-editor::placeholder {
+  color: #5f7468;
+}
+.code-editor:focus {
+  border-color: rgba(201, 239, 106, 0.5);
+  box-shadow:
+    0 0 0 3px rgba(201, 239, 106, 0.1),
+    0 14px 34px rgba(8, 18, 14, 0.18);
+}
+.code-editor:disabled {
+  opacity: 0.82;
+}
+.code-editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 9px;
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.code-editor-foot kbd {
+  height: 18px;
+  padding: 0 4px;
+  font-size: 10px;
+}
